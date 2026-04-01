@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Current Affairs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .news-container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .news-card {
+      background: #1e293b;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .news-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .news-desc {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🌍 International Current Affairs</h1>
+  <button onclick="fetchNews()">Load News</button>
+
+  <div class="news-container" id="newsContainer"></div>
+
+  <script>
+    async function fetchNews() {
+      const container = document.getElementById('newsContainer');
+      container.innerHTML = "Loading...";
+
+      const url = 'https://current-affairs-of-india.p.rapidapi.com/international-today';
+
+      const options = {
+        method: 'GET',
+        headers: {
+          'x-rapidapi-key': 'YOUR_API_KEY_HERE',
+          'x-rapidapi-host': 'current-affairs-of-india.p.rapidapi.com',
+          'Content-Type': 'application/json'
+        }
+      };
+
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+
+        container.innerHTML = "";
+
+        data.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'news-card';
+
+          card.innerHTML = `
+            <div class="news-title">${item.title || 'No Title'}</div>
+            <div class="news-desc">${item.description || 'No Description'}</div>
+          `;
+
+          container.appendChild(card);
+        });
+      } catch (error) {
+        container.innerHTML = "Failed to load news";
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+
+</html>
